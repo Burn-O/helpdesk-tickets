@@ -1,0 +1,121 @@
+{
+  "tickets": [
+    {
+      "id": "1",
+      "titulo": "No puedo acceder al VPN corporativo",
+      "descripcion": "Desde ayer el cliente de VPN tira error de autenticación al conectar desde casa.",
+      "categoria": "Red",
+      "nivel": "alta",
+      "estado": "abierto",
+      "solicitante": "Nicolás Herrera",
+      "operadorAsignado": null,
+      "fechaCreacion": "2026-07-20T09:10:00.000Z",
+      "fechaActualizacion": "2026-07-20T09:10:00.000Z",
+      "notas": ""
+    },
+    {
+      "id": "2",
+      "titulo": "Servidor de facturación caído",
+      "descripcion": "El servicio de facturación no responde, afecta a todo el equipo de ventas.",
+      "categoria": "Software",
+      "nivel": "critica",
+      "estado": "abierto",
+      "solicitante": "Carla Domínguez",
+      "operadorAsignado": null,
+      "fechaCreacion": "2026-07-23T14:32:00.000Z",
+      "fechaActualizacion": "2026-07-23T14:32:00.000Z",
+      "notas": ""
+    },
+    {
+      "id": "3",
+      "titulo": "Impresora de RRHH sin tóner",
+      "descripcion": "La impresora del 3er piso marca tóner bajo, pidieron repuesto hace una semana.",
+      "categoria": "Hardware",
+      "nivel": "baja",
+      "estado": "en-progreso",
+      "solicitante": "Julián Paz",
+      "operadorAsignado": "Emiliano Castro",
+      "fechaCreacion": "2026-07-15T11:00:00.000Z",
+      "fechaActualizacion": "2026-07-22T10:00:00.000Z",
+      "notas": "Repuesto pedido a proveedor, llega el jueves"
+    },
+    {
+      "id": "4",
+      "titulo": "Usuario bloqueado tras cambio de contraseña",
+      "descripcion": "El usuario quedó bloqueado en Active Directory después de intentar cambiar la contraseña.",
+      "categoria": "Accesos",
+      "nivel": "media",
+      "estado": "en-progreso",
+      "solicitante": "Florencia Aguirre",
+      "operadorAsignado": "Sofía Medina",
+      "fechaCreacion": "2026-07-21T08:45:00.000Z",
+      "fechaActualizacion": "2026-07-23T09:15:00.000Z",
+      "notas": ""
+    },
+    {
+      "id": "5",
+      "titulo": "Fuga de memoria en el ERP interno",
+      "descripcion": "El ERP empieza a consumir memoria de forma creciente después de 2-3 horas de uso continuo.",
+      "categoria": "Software",
+      "nivel": "alta",
+      "estado": "en-progreso",
+      "solicitante": "Ramiro Ibáñez",
+      "operadorAsignado": "Martín Aguilar",
+      "fechaCreacion": "2026-07-18T16:20:00.000Z",
+      "fechaActualizacion": "2026-07-23T11:40:00.000Z",
+      "notas": "Se reprodujo en ambiente de staging, viendo memory profiler"
+    },
+    {
+      "id": "6",
+      "titulo": "Solicitud de acceso a carpeta compartida de Contabilidad",
+      "descripcion": "Nuevo ingreso necesita acceso de lectura/escritura a la carpeta compartida del área.",
+      "categoria": "Accesos",
+      "nivel": "baja",
+      "estado": "resuelto",
+      "solicitante": "Bianca Sosa",
+      "operadorAsignado": "Rocío Fernández",
+      "fechaCreacion": "2026-07-10T10:00:00.000Z",
+      "fechaActualizacion": "2026-07-11T09:00:00.000Z",
+      "notas": "Acceso otorgado, confirmado por el usuario"
+    },
+    {
+      "id": "7",
+      "titulo": "Notebook no enciende",
+      "descripcion": "La notebook del sector de logística no prende, posible falla de fuente.",
+      "categoria": "Hardware",
+      "nivel": "media",
+      "estado": "resuelto",
+      "solicitante": "Tomás Beltrán",
+      "operadorAsignado": "Emiliano Castro",
+      "fechaCreacion": "2026-07-08T13:15:00.000Z",
+      "fechaActualizacion": "2026-07-09T15:30:00.000Z",
+      "notas": "Se reemplazó la fuente de alimentación"
+    },
+    {
+      "id": "8",
+      "titulo": "Configuración de correo en celular corporativo",
+      "descripcion": "Configurar la cuenta de correo corporativa en el celular nuevo del gerente comercial.",
+      "categoria": "Software",
+      "nivel": "baja",
+      "estado": "cerrado",
+      "solicitante": "Gerente Comercial",
+      "operadorAsignado": "Sofía Medina",
+      "fechaCreacion": "2026-06-30T09:00:00.000Z",
+      "fechaActualizacion": "2026-07-01T10:00:00.000Z",
+      "notas": "Configurado y verificado"
+    },
+    {
+      "id": "9",
+      "titulo": "Caída intermitente del switch del piso 2",
+      "descripcion": "El switch principal del piso 2 se reinicia solo cada un par de horas, afecta a 15 puestos.",
+      "categoria": "Red",
+      "nivel": "critica",
+      "estado": "en-progreso",
+      "solicitante": "Administración del edificio",
+      "operadorAsignado": "Martín Aguilar",
+      "fechaCreacion": "2026-07-22T07:50:00.000Z",
+      "fechaActualizacion": "2026-07-23T18:00:00.000Z",
+      "notas": "Se pidió reemplazo del switch, mientras tanto se monitorea"
+    }
+  ]
+}
