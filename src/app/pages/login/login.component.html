@@ -1,0 +1,51 @@
+<div class="login-page">
+  <section class="panel-brand">
+    <div class="brand">
+      <span class="brand-mark">HD</span>
+      <span class="brand-name">Helpdesk</span>
+    </div>
+
+    <h1>Soporte técnico, todo en un solo lugar.</h1>
+    <p>
+      Seguimiento de incidencias por nivel de severidad, operador asignado y
+      estado, desde que se abre el ticket hasta que se cierra.
+    </p>
+
+    <ul class="highlights">
+      <li>Priorización automática por nivel de incidencia</li>
+      <li>Tablero visual con arrastrar y soltar</li>
+      <li>Historial completo por ticket</li>
+    </ul>
+  </section>
+
+  <section class="panel-form">
+    <form class="form-card" [formGroup]="form" (ngSubmit)="onSubmit()">
+      <h2>Ingresar</h2>
+      <p class="form-sub">Usá tus credenciales de soporte para continuar</p>
+
+      <label class="field">
+        <span>Usuario</span>
+        <input type="text" formControlName="usuario" placeholder="operador.soporte" autocomplete="username" />
+        @if (form.controls.usuario.invalid && form.controls.usuario.touched) {
+          <small class="field-error">Ingresá un usuario</small>
+        }
+      </label>
+
+      <label class="field">
+        <span>Contraseña</span>
+        <input type="password" formControlName="password" placeholder="••••••••" autocomplete="current-password" />
+        @if (form.controls.password.invalid && form.controls.password.touched) {
+          <small class="field-error">Ingresá una contraseña</small>
+        }
+      </label>
+
+      @if (errorLogin) {
+        <p class="login-error">Usuario o contraseña inválidos.</p>
+      }
+
+      <button type="submit" class="btn-primary">Ingresar</button>
+
+      <p class="hint">Demo: cualquier usuario y contraseña no vacíos funcionan.</p>
+    </form>
+  </section>
+</div>
