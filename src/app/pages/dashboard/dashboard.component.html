@@ -1,0 +1,76 @@
+<main class="dashboard-page">
+  <header class="page-header">
+    <div>
+      <h1>Dashboard</h1>
+      <p class="subtitle">Estado general de la mesa de ayuda</p>
+    </div>
+    <button class="btn-primary" type="button" (click)="irATickets()">Ver tablero de tickets</button>
+  </header>
+
+  <section class="kpi-row" aria-label="Indicadores principales">
+    <article class="kpi-tile">
+      <span class="kpi-label">Tickets abiertos</span>
+      <span class="kpi-value">{{ abiertos() }}</span>
+    </article>
+
+    <article class="kpi-tile kpi-tile--alerta">
+      <span class="kpi-label">Críticos activos</span>
+      <span class="kpi-value">{{ criticosActivos() }}</span>
+      <span class="kpi-hint">nivel crítico, sin cerrar</span>
+    </article>
+
+    <article class="kpi-tile">
+      <span class="kpi-label">Tasa de resolución</span>
+      <span class="kpi-value">{{ tasaResolucion() }}%</span>
+    </article>
+
+    <article class="kpi-tile">
+      <span class="kpi-label">Sin asignar</span>
+      <span class="kpi-value">{{ sinAsignar() }}</span>
+    </article>
+  </section>
+
+  <section class="chart-card" aria-label="Distribución por nivel de incidencia">
+    <div class="chart-header">
+      <h2>Tickets por nivel de incidencia</h2>
+      <ul class="legend">
+        @for (item of distribucion(); track item.nivel) {
+          <li>
+            <span class="legend-dot" [style.background]="item.color"></span>
+            {{ item.titulo }}
+          </li>
+        }
+      </ul>
+    </div>
+
+    <div class="bar-list">
+      @for (item of distribucion(); track item.nivel) {
+        <div class="bar-row">
+          <span class="bar-label">{{ item.titulo }}</span>
+          <div class="bar-track">
+            <div class="bar-fill" [style.width.%]="item.porcentajeAncho" [style.background]="item.color"></div>
+          </div>
+          <span class="bar-value">{{ item.cantidad }}</span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="accesos" aria-label="Otras secciones">
+    <h2>Otras secciones</h2>
+    <div class="accesos-grid">
+      <a class="acceso-card acceso-card--activa" routerLink="/tickets">
+        <span class="acceso-titulo">Tickets</span>
+        <span class="acceso-desc">Tablero de incidencias</span>
+      </a>
+      <a class="acceso-card" routerLink="/activos">
+        <span class="acceso-titulo">Activos</span>
+        <span class="acceso-desc">Próximamente</span>
+      </a>
+      <a class="acceso-card" routerLink="/base-conocimiento">
+        <span class="acceso-titulo">Base de conocimiento</span>
+        <span class="acceso-desc">Próximamente</span>
+      </a>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.coming-soon {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 5rem 1.5rem;
+  text-align: center;
+}
+
+.icono {
+  width: 40px;
+  height: 40px;
+  margin-bottom: 1rem;
+  color: #4f46e5;
+  opacity: 0.85;
+}
+
+h1 {
+  color: #0f172a;
+  font-size: 1.2rem;
+  margin: 0 0 0.75rem;
+}
+
+p {
+  color: #66708c;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+
+  strong {
+    color: #4338ca;
+  }
+}

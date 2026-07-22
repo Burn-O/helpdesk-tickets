@@ -1,0 +1,40 @@
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-mark">HD</span>
+      <div>
+        <p class="brand-name">Helpdesk</p>
+        <p class="brand-sub">Soporte técnico</p>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      @for (item of navItems; track item.ruta) {
+        @if (item.disponible) {
+          <a class="nav-item" [routerLink]="item.ruta" routerLinkActive="nav-item--active">
+            <span class="nav-icon" [attr.data-icon]="item.icono"></span>
+            <span>{{ item.etiqueta }}</span>
+          </a>
+        } @else {
+          <a class="nav-item nav-item--soon" [routerLink]="item.ruta">
+            <span class="nav-icon" [attr.data-icon]="item.icono"></span>
+            <span>{{ item.etiqueta }}</span>
+            <span class="soon-badge">Próx.</span>
+          </a>
+        }
+      }
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="usuario-chip">
+        <span class="usuario-avatar">{{ (usuario() || '?').charAt(0).toUpperCase() }}</span>
+        <span class="usuario-nombre">{{ usuario() }}</span>
+      </div>
+      <button class="btn-logout" type="button" (click)="logout()">Salir</button>
+    </div>
+  </aside>
+
+  <div class="contenido">
+    <router-outlet />
+  </div>
+</div>
