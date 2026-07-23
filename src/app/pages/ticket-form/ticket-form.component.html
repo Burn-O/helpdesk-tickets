@@ -1,0 +1,73 @@
+<main class="form-page">
+  <a class="volver" routerLink="/tickets">← Volver al tablero</a>
+
+  <form class="form-card" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <h1>{{ modoEdicion ? 'Editar ticket' : 'Nuevo ticket' }}</h1>
+
+    <div class="grid">
+      <label class="field field-wide">
+        <span>Título</span>
+        <input type="text" formControlName="titulo" placeholder="No puedo acceder al VPN" />
+        @if (form.controls.titulo.invalid && form.controls.titulo.touched) {
+          <small class="field-error">Ingresá un título (mínimo 5 caracteres)</small>
+        }
+      </label>
+
+      <label class="field field-wide">
+        <span>Descripción</span>
+        <textarea formControlName="descripcion" rows="3" placeholder="Contá qué está pasando, con el mayor detalle posible"></textarea>
+        @if (form.controls.descripcion.invalid && form.controls.descripcion.touched) {
+          <small class="field-error">Ingresá una descripción (mínimo 10 caracteres)</small>
+        }
+      </label>
+
+      <label class="field">
+        <span>Categoría</span>
+        <select formControlName="categoria">
+          @for (c of categorias; track c) {
+            <option [value]="c">{{ c }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Nivel de incidencia</span>
+        <select formControlName="nivel">
+          @for (n of niveles; track n.nivel) {
+            <option [value]="n.nivel">{{ n.titulo }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Solicitante</span>
+        <input type="text" formControlName="solicitante" placeholder="Nombre de quien reporta" />
+        @if (form.controls.solicitante.invalid && form.controls.solicitante.touched) {
+          <small class="field-error">Ingresá quién reporta el ticket</small>
+        }
+      </label>
+
+      <label class="field">
+        <span>Operador asignado</span>
+        <select formControlName="operadorAsignado">
+          <option [value]="null">Sin asignar</option>
+          @for (op of operadores; track op) {
+            <option [value]="op">{{ op }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="field field-wide">
+        <span>Notas (opcional)</span>
+        <textarea formControlName="notas" rows="3" placeholder="Observaciones del operador"></textarea>
+      </label>
+    </div>
+
+    <div class="acciones">
+      <button type="submit" class="btn-primary" [disabled]="guardando">
+        {{ guardando ? 'Guardando…' : (modoEdicion ? 'Guardar cambios' : 'Crear ticket') }}
+      </button>
+      <a routerLink="/tickets" class="btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</main>
