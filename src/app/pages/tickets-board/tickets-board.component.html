@@ -1,0 +1,62 @@
+<main class="board-page">
+  <div class="board-toolbar">
+    <div>
+      <h1>Tablero de tickets</h1>
+      <p class="subtitle">Arrastrá un ticket entre columnas para actualizar su estado</p>
+    </div>
+    <button class="btn-primary" type="button" (click)="nuevoTicket()">+ Nuevo ticket</button>
+  </div>
+
+  @if (error()) {
+    <div class="banner-error">
+      <span>{{ error() }}</span>
+      <button type="button" (click)="reintentar()">Reintentar</button>
+    </div>
+  }
+
+  @if (cargando()) {
+    <p class="cargando">Cargando tickets…</p>
+  }
+
+  <div class="board" cdkDropListGroup>
+    @for (columna of columnas(); track columna.estado) {
+      <section class="columna">
+        <header class="columna-header">
+          <span class="columna-titulo">{{ columna.titulo }}</span>
+          <span class="columna-contador">{{ columna.tickets.length }}</span>
+        </header>
+
+        <div
+          class="columna-lista"
+          cdkDropList
+          [id]="columna.estado"
+          [cdkDropListData]="columna.tickets"
+          [cdkDropListConnectedTo]="connectedListsIds"
+          (cdkDropListDropped)="onDrop($event, columna.estado)"
+        >
+          @for (ticket of columna.tickets; track ticket.id) {
+            <article class="tarjeta" cdkDrag (click)="abrirDetalle(ticket.id)">
+              <div class="tarjeta-top">
+                <span class="badge-nivel" [class]="'badge-nivel--' + ticket.nivel">{{ ticket.nivel }}</span>
+                <span class="tarjeta-categoria">{{ ticket.categoria }}</span>
+              </div>
+              <p class="tarjeta-titulo">{{ ticket.titulo }}</p>
+              <div class="tarjeta-footer">
+                <span class="tarjeta-solicitante">{{ ticket.solicitante }}</span>
+                @if (ticket.operadorAsignado) {
+                  <span class="avatar-operador" [title]="ticket.operadorAsignado">
+                    {{ iniciales(ticket.operadorAsignado) }}
+                  </span>
+                } @else {
+                  <span class="avatar-operador avatar-operador--vacio" title="Sin asignar">?</span>
+                }
+              </div>
+            </article>
+          } @empty {
+            <p class="columna-vacia">Sin tickets</p>
+          }
+        </div>
+      </section>
+    }
+  </div>
+</main>
