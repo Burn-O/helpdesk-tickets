@@ -7,70 +7,82 @@
     <button class="btn-primary" type="button" (click)="irATickets()">Ver tablero de tickets</button>
   </header>
 
-  <section class="kpi-row" aria-label="Indicadores principales">
-    <article class="kpi-tile">
-      <span class="kpi-label">Tickets abiertos</span>
-      <span class="kpi-value">{{ abiertos() }}</span>
-    </article>
+  @if (criticosActivos() > 0) {
+    <div class="alerta-critica">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0Z" />
+        <line x1="12" y1="9" x2="12" y2="13" />
+        <line x1="12" y1="17" x2="12.01" y2="17" />
+      </svg>
+      <span>
+        {{ criticosActivos() }} ticket{{ criticosActivos() === 1 ? '' : 's' }} crítico{{ criticosActivos() === 1 ? '' : 's' }}
+        activo{{ criticosActivos() === 1 ? '' : 's' }}, sin cerrar todavía.
+      </span>
+      <button type="button" (click)="irATickets()">Revisar</button>
+    </div>
+  }
 
-    <article class="kpi-tile kpi-tile--alerta">
-      <span class="kpi-label">Críticos activos</span>
-      <span class="kpi-value">{{ criticosActivos() }}</span>
-      <span class="kpi-hint">nivel crítico, sin cerrar</span>
-    </article>
+  <section class="resumen">
+    <div class="resumen-hero">
+      <div class="anillo" [style.background]="anilloResolucion()">
+        <div class="anillo-centro">
+          <span class="anillo-valor">{{ tasaResolucion() }}%</span>
+          <span class="anillo-label">resueltos</span>
+        </div>
+      </div>
+    </div>
 
-    <article class="kpi-tile">
-      <span class="kpi-label">Tasa de resolución</span>
-      <span class="kpi-value">{{ tasaResolucion() }}%</span>
-    </article>
-
-    <article class="kpi-tile">
-      <span class="kpi-label">Sin asignar</span>
-      <span class="kpi-value">{{ sinAsignar() }}</span>
-    </article>
+    <div class="resumen-stats">
+      <div class="stat-chip">
+        <span class="stat-valor">{{ total() }}</span>
+        <span class="stat-label">Total de tickets</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-valor">{{ abiertos() }}</span>
+        <span class="stat-label">Abiertos</span>
+      </div>
+      <div class="stat-chip">
+        <span class="stat-valor">{{ sinAsignar() }}</span>
+        <span class="stat-label">Sin asignar</span>
+      </div>
+    </div>
   </section>
 
-  <section class="chart-card" aria-label="Distribución por nivel de incidencia">
-    <div class="chart-header">
-      <h2>Tickets por nivel de incidencia</h2>
-      <ul class="legend">
-        @for (item of distribucion(); track item.nivel) {
-          <li>
-            <span class="legend-dot" [style.background]="item.color"></span>
-            {{ item.titulo }}
+  <section class="paneles">
+    <div class="panel-card">
+      <h2>Por nivel de incidencia</h2>
+      <div class="dona-wrap">
+        <div class="dona" [style.background]="donaSeveridad()">
+          <div class="dona-centro">
+            <span class="dona-valor">{{ total() }}</span>
+            <span class="dona-label">tickets</span>
+          </div>
+        </div>
+        <ul class="dona-legend">
+          @for (item of distribucion(); track item.nivel) {
+            <li>
+              <span class="legend-dot" [style.background]="item.color"></span>
+              <span class="legend-titulo">{{ item.titulo }}</span>
+              <span class="legend-valor">{{ item.cantidad }}</span>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <h2>Tickets recientes</h2>
+      <ul class="recientes-list">
+        @for (t of recientes(); track t.id) {
+          <li (click)="abrirTicket(t.id)">
+            <span class="badge-nivel" [class]="'badge-nivel--' + t.nivel">{{ t.nivel }}</span>
+            <span class="recientes-titulo">{{ t.titulo }}</span>
+            <span class="recientes-operador">{{ t.operadorAsignado ?? 'Sin asignar' }}</span>
           </li>
+        } @empty {
+          <li class="recientes-vacio">Todavía no hay tickets cargados.</li>
         }
       </ul>
-    </div>
-
-    <div class="bar-list">
-      @for (item of distribucion(); track item.nivel) {
-        <div class="bar-row">
-          <span class="bar-label">{{ item.titulo }}</span>
-          <div class="bar-track">
-            <div class="bar-fill" [style.width.%]="item.porcentajeAncho" [style.background]="item.color"></div>
-          </div>
-          <span class="bar-value">{{ item.cantidad }}</span>
-        </div>
-      }
-    </div>
-  </section>
-
-  <section class="accesos" aria-label="Otras secciones">
-    <h2>Otras secciones</h2>
-    <div class="accesos-grid">
-      <a class="acceso-card acceso-card--activa" routerLink="/tickets">
-        <span class="acceso-titulo">Tickets</span>
-        <span class="acceso-desc">Tablero de incidencias</span>
-      </a>
-      <a class="acceso-card" routerLink="/activos">
-        <span class="acceso-titulo">Activos</span>
-        <span class="acceso-desc">Próximamente</span>
-      </a>
-      <a class="acceso-card" routerLink="/base-conocimiento">
-        <span class="acceso-titulo">Base de conocimiento</span>
-        <span class="acceso-desc">Próximamente</span>
-      </a>
     </div>
   </section>
 </main>

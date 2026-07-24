@@ -31,6 +31,8 @@ export class TicketsService {
 
   // --- KPIs ---
 
+  readonly totalTickets = computed(() => this._tickets().length);
+
   readonly abiertosCount = computed(
     () => this._tickets().filter((t) => t.estado === 'abierto').length
   );
