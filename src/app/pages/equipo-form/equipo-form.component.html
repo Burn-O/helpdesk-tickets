@@ -1,0 +1,79 @@
+<main class="form-page">
+  <a class="volver" routerLink="/inventario">← Volver al inventario</a>
+
+  <form class="form-card" [formGroup]="form" (ngSubmit)="onSubmit()">
+    <h1>{{ modoEdicion ? 'Editar equipo' : 'Nuevo equipo' }}</h1>
+
+    <div class="grid">
+      <label class="field">
+        <span>Tipo</span>
+        <select formControlName="tipo">
+          @for (t of tipos; track t) {
+            <option [value]="t">{{ t }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Estado</span>
+        <select formControlName="estado">
+          @for (e of estados; track e.estado) {
+            <option [value]="e.estado">{{ e.titulo }}</option>
+          }
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Marca</span>
+        <input type="text" formControlName="marca" placeholder="Dell, HP, Lenovo…" />
+        @if (form.controls.marca.invalid && form.controls.marca.touched) {
+          <small class="field-error">Ingresá la marca</small>
+        }
+      </label>
+
+      <label class="field">
+        <span>Modelo</span>
+        <input type="text" formControlName="modelo" placeholder="Latitude 5420" />
+        @if (form.controls.modelo.invalid && form.controls.modelo.touched) {
+          <small class="field-error">Ingresá el modelo</small>
+        }
+      </label>
+
+      <label class="field">
+        <span>N° de serie</span>
+        <input type="text" formControlName="numeroSerie" placeholder="SN-000000" />
+        @if (form.controls.numeroSerie.invalid && form.controls.numeroSerie.touched) {
+          <small class="field-error">Ingresá el número de serie</small>
+        }
+      </label>
+
+      <label class="field">
+        <span>Ubicación</span>
+        <input type="text" formControlName="ubicacion" placeholder="Piso 3, sector soporte" />
+        @if (form.controls.ubicacion.invalid && form.controls.ubicacion.touched) {
+          <small class="field-error">Ingresá la ubicación</small>
+        }
+      </label>
+
+      <label class="field field-wide">
+        <span>Asignado a {{ form.controls.estado.value === 'asignado' ? '' : '(opcional)' }}</span>
+        <input type="text" formControlName="asignadoA" placeholder="Nombre de quien lo tiene asignado" />
+        @if (form.errors?.['asignacionRequerida'] && form.controls.asignadoA.touched) {
+          <small class="field-error">Un equipo asignado necesita una persona responsable</small>
+        }
+      </label>
+
+      <label class="field field-wide">
+        <span>Notas (opcional)</span>
+        <textarea formControlName="notas" rows="3" placeholder="Historial, detalles de reparación, etc."></textarea>
+      </label>
+    </div>
+
+    <div class="acciones">
+      <button type="submit" class="btn-primary" [disabled]="guardando">
+        {{ guardando ? 'Guardando…' : (modoEdicion ? 'Guardar cambios' : 'Crear equipo') }}
+      </button>
+      <a routerLink="/inventario" class="btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</main>
