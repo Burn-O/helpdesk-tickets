@@ -1,31 +1,34 @@
-# HelpdeskTickets
+# Helpdesk
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.27.
+Mesa de ayuda interna: alta y seguimiento de tickets de soporte, con nivel de incidencia, categoría y operador asignado, en un tablero Kanban (Abierto → En progreso → Resuelto → Cerrado).
 
-## Development server
+Angular 19 standalone + signals, Reactive Forms, RxJS, guard funcional, Angular CDK para el drag & drop. Backend mock con json-server (cambiar `API_URL` en `tickets.service.ts` para apuntar a uno real).
 
-To start a local development server, run:
+Niveles de incidencia: Baja → Media → Alta → Crítica.
 
-```bash
-ng serve
+## Correrlo
+
+```
+npm install
+npm run dev
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Levanta json-server (3000) y `ng serve` (4200) juntos.
 
-## Building
+Login: cualquier usuario/contraseña no vacíos.
 
-To build the project run:
+## Estructura
 
-```bash
-ng build
-```
+Esta vez organizada como `data-access / pages / ui` en vez de `core / features / shared`:
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+- `data-access/models`, `data-access/services`, `data-access/guards` — Ticket, operadores, `TicketsService`, `AuthService`, `authGuard`.
+- `pages/` — login, dashboard, tickets-board, ticket-form.
+- `ui/shell` — sidebar y layout.
+- `ui/coming-soon` — placeholder de Activos/Base de conocimiento.
+- `db.json` — datos para json-server.
 
-## Running unit tests
+## Pendiente
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
-```
+- Backend real.
+- Historial de cambios por ticket.
+- SLA por nivel de incidencia con alertas de vencimiento.
