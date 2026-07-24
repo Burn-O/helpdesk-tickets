@@ -1,1 +1,44 @@
-/* You can add global styles to this file, and also import other style files */
+/* La fuente se carga desde index.html (link tags), no desde acá, para que
+   el build de producción no intente inlinearla. */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  background: #f4f5f9;
+  color: #0f172a;
+}
+
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+}
+
+code,
+.mono {
+  font-family: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(79, 70, 229, 0.25);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
