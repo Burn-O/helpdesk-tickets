@@ -1,0 +1,90 @@
+<main class="inventario-page">
+  <header class="page-header">
+    <div>
+      <h1>Inventario</h1>
+      <p class="subtitle">Equipos y dispositivos asignables a tickets</p>
+    </div>
+    <button class="btn-primary" type="button" (click)="nuevoEquipo()">+ Nuevo equipo</button>
+  </header>
+
+  @if (error()) {
+    <div class="banner-error">{{ error() }}</div>
+  }
+
+  <section class="resumen">
+    <div class="stat-chip">
+      <span class="stat-valor">{{ total() }}</span>
+      <span class="stat-label">Equipos totales</span>
+    </div>
+    <div class="stat-chip">
+      <span class="stat-valor">{{ disponibles() }}</span>
+      <span class="stat-label">Disponibles</span>
+    </div>
+    <div class="stat-chip">
+      <span class="stat-valor">{{ asignados() }}</span>
+      <span class="stat-label">Asignados</span>
+    </div>
+    <div class="stat-chip">
+      <span class="stat-valor">{{ enReparacion() }}</span>
+      <span class="stat-label">En reparación</span>
+    </div>
+  </section>
+
+  <div class="filtros">
+    <button
+      type="button"
+      class="filtro-chip"
+      [class.filtro-chip--activo]="filtro() === 'todos'"
+      (click)="cambiarFiltro('todos')"
+    >
+      Todos
+    </button>
+    @for (e of estados; track e.estado) {
+      <button
+        type="button"
+        class="filtro-chip"
+        [class.filtro-chip--activo]="filtro() === e.estado"
+        (click)="cambiarFiltro(e.estado)"
+      >
+        {{ e.titulo }}
+      </button>
+    }
+  </div>
+
+  @if (!cargando()) {
+    <div class="tabla-wrap">
+      <table class="tabla">
+        <thead>
+          <tr>
+            <th>Tipo</th>
+            <th>Marca / modelo</th>
+            <th>N° de serie</th>
+            <th>Estado</th>
+            <th>Asignado a</th>
+            <th>Ubicación</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (equipo of equiposFiltrados(); track equipo.id) {
+            <tr (click)="abrirEquipo(equipo.id)">
+              <td>{{ equipo.tipo }}</td>
+              <td>{{ equipo.marca }} {{ equipo.modelo }}</td>
+              <td class="mono">{{ equipo.numeroSerie }}</td>
+              <td>
+                <span class="badge-estado" [class]="'badge-estado--' + equipo.estado">
+                  {{ equipo.estado === 'en-reparacion' ? 'En reparación' : equipo.estado === 'de-baja' ? 'De baja' : (equipo.estado === 'disponible' ? 'Disponible' : 'Asignado') }}
+                </span>
+              </td>
+              <td>{{ equipo.asignadoA || '—' }}</td>
+              <td>{{ equipo.ubicacion || '—' }}</td>
+            </tr>
+          } @empty {
+            <tr class="fila-vacia">
+              <td colspan="6">No hay equipos que coincidan con este filtro.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</main>
