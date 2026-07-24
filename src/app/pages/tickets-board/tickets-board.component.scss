@@ -18,7 +18,7 @@
   flex-wrap: wrap;
 
   h1 {
-    color: #0f172a;
+    color: #2a2520;
     font-size: 1.4rem;
     margin: 0 0 0.35rem;
   }
@@ -26,12 +26,12 @@
 
 .subtitle {
   margin: 0;
-  color: #66708c;
+  color: #5f5749;
   font-size: 0.85rem;
 }
 
 .btn-primary {
-  background: #4f46e5;
+  background: #2f6459;
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -42,7 +42,7 @@
   white-space: nowrap;
 
   &:hover {
-    background: #4338ca;
+    background: #244f46;
   }
 }
 
@@ -69,7 +69,7 @@
 }
 
 .cargando {
-  color: #66708c;
+  color: #5f5749;
   font-size: 0.85rem;
 }
 
@@ -81,7 +81,7 @@
 }
 
 .columna {
-  background: #eef0f6;
+  background: #ded5c1;
   border-radius: 12px;
   display: flex;
   flex-direction: column;
@@ -98,14 +98,14 @@
 .columna-titulo {
   font-weight: 700;
   font-size: 0.85rem;
-  color: #3d4560;
+  color: #5f5749;
   text-transform: uppercase;
   letter-spacing: 0.03em;
 }
 
 .columna-contador {
-  background: #ffffff;
-  color: #66708c;
+  background: #f6f2e9;
+  color: #5f5749;
   font-size: 0.75rem;
   border-radius: 999px;
   padding: 0.1rem 0.55rem;
@@ -121,27 +121,27 @@
 }
 
 .columna-vacia {
-  color: #a3aac2;
+  color: #948c78;
   font-size: 0.75rem;
   text-align: center;
   margin-top: 1rem;
 }
 
 .tarjeta {
-  background: #ffffff;
-  border: 1px solid #e7e9f2;
+  background: #f6f2e9;
+  border: 1px solid #d9d0bd;
   border-radius: 10px;
   padding: 0.75rem 0.85rem;
   cursor: grab;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 1px 2px rgba(42, 37, 32, 0.05);
   transition: border-color 0.15s ease;
 
   &:hover {
-    border-color: #c7cbf5;
+    border-color: #9cc4ba;
   }
 
   &.cdk-drag-preview {
-    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+    box-shadow: 0 12px 30px rgba(36, 32, 27, 0.22);
   }
 
   &.cdk-drag-placeholder {
@@ -188,12 +188,12 @@
 }
 
 .tarjeta-categoria {
-  color: #a3aac2;
+  color: #948c78;
   font-size: 0.7rem;
 }
 
 .tarjeta-titulo {
-  color: #0f172a;
+  color: #2a2520;
   font-size: 0.85rem;
   font-weight: 600;
   margin: 0 0 0.6rem;
@@ -210,7 +210,7 @@
 }
 
 .tarjeta-solicitante {
-  color: #66708c;
+  color: #5f5749;
   font-size: 0.72rem;
 }
 
@@ -220,16 +220,16 @@
   width: 24px;
   height: 24px;
   border-radius: 999px;
-  background: #eef0fe;
-  color: #4338ca;
+  background: #dbe6e2;
+  color: #244f46;
   font-size: 0.65rem;
   font-weight: 700;
   flex-shrink: 0;
 }
 
 .avatar-operador--vacio {
-  background: #f4f5f9;
-  color: #a3aac2;
+  background: #efe9db;
+  color: #948c78;
 }
 
 .cdk-drag-animating {

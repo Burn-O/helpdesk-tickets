@@ -17,7 +17,7 @@
   flex-wrap: wrap;
 
   h1 {
-    color: #0f172a;
+    color: #2a2520;
     font-size: 1.4rem;
     margin: 0 0 0.35rem;
   }
@@ -25,12 +25,12 @@
 
 .subtitle {
   margin: 0;
-  color: #66708c;
+  color: #5f5749;
   font-size: 0.85rem;
 }
 
 .btn-primary {
-  background: #4f46e5;
+  background: #2f6459;
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -41,7 +41,7 @@
   white-space: nowrap;
 
   &:hover {
-    background: #4338ca;
+    background: #244f46;
   }
 }
 
@@ -89,12 +89,12 @@
   display: flex;
   align-items: center;
   gap: 1.75rem;
-  background: #ffffff;
-  border: 1px solid #e7e9f2;
+  background: #f6f2e9;
+  border: 1px solid #d9d0bd;
   border-radius: 12px;
   padding: 1.5rem;
   margin-bottom: 1.25rem;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 1px 2px rgba(42, 37, 32, 0.05);
   flex-wrap: wrap;
 }
 
@@ -111,7 +111,7 @@
   width: 96px;
   height: 96px;
   border-radius: 999px;
-  background: #ffffff;
+  background: #f6f2e9;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -121,12 +121,12 @@
 .anillo-valor {
   font-size: 1.4rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #2a2520;
 }
 
 .anillo-label {
   font-size: 0.7rem;
-  color: #a3aac2;
+  color: #948c78;
 }
 
 .resumen-stats {
@@ -144,12 +144,12 @@
 .stat-valor {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #2a2520;
 }
 
 .stat-label {
   font-size: 0.78rem;
-  color: #66708c;
+  color: #5f5749;
 }
 
 .paneles {
@@ -159,14 +159,14 @@
 }
 
 .panel-card {
-  background: #ffffff;
-  border: 1px solid #e7e9f2;
+  background: #f6f2e9;
+  border: 1px solid #d9d0bd;
   border-radius: 12px;
   padding: 1.25rem 1.4rem;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 1px 2px rgba(42, 37, 32, 0.05);
 
   h2 {
-    color: #0f172a;
+    color: #2a2520;
     font-size: 1rem;
     margin: 0 0 1.1rem;
   }
@@ -192,7 +192,7 @@
   width: 84px;
   height: 84px;
   border-radius: 999px;
-  background: #ffffff;
+  background: #f6f2e9;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -202,12 +202,12 @@
 .dona-valor {
   font-size: 1.15rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #2a2520;
 }
 
 .dona-label {
   font-size: 0.65rem;
-  color: #a3aac2;
+  color: #948c78;
 }
 
 .dona-legend {
@@ -224,7 +224,7 @@
     align-items: center;
     gap: 0.5rem;
     font-size: 0.8rem;
-    color: #3d4560;
+    color: #5f5749;
   }
 }
 
@@ -241,7 +241,7 @@
 
 .legend-valor {
   font-weight: 700;
-  color: #0f172a;
+  color: #2a2520;
 }
 
 .recientes-list {
@@ -261,14 +261,14 @@
     cursor: pointer;
 
     &:hover {
-      background: #f4f5fb;
+      background: #efe9db;
     }
   }
 }
 
 .recientes-titulo {
   flex: 1;
-  color: #0f172a;
+  color: #2a2520;
   font-size: 0.82rem;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -276,13 +276,13 @@
 }
 
 .recientes-operador {
-  color: #a3aac2;
+  color: #948c78;
   font-size: 0.72rem;
   white-space: nowrap;
 }
 
 .recientes-vacio {
-  color: #a3aac2;
+  color: #948c78;
   font-size: 0.82rem;
   padding: 0.5rem 0.4rem;
 }

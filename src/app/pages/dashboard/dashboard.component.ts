@@ -42,14 +42,14 @@ export class DashboardComponent implements OnInit {
 
   readonly donaSeveridad = computed(() => {
     const segmentos = this.distribucion().filter((d) => d.cantidad > 0);
-    if (segmentos.length === 0) return '#e7e9f2';
+    if (segmentos.length === 0) return '#d9d0bd';
     const stops = segmentos.map((s) => `${s.color} ${s.desde}% ${s.hasta}%`);
     return `conic-gradient(${stops.join(', ')})`;
   });
 
   readonly anilloResolucion = computed(() => {
     const pct = this.tasaResolucion();
-    return `conic-gradient(#4f46e5 0% ${pct}%, #e7e9f2 ${pct}% 100%)`;
+    return `conic-gradient(#2f6459 0% ${pct}%, #d9d0bd ${pct}% 100%)`;
   });
 
   readonly recientes = computed(() =>
