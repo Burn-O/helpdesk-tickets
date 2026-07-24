@@ -12,9 +12,16 @@ body {
 
 body {
   margin: 0;
-  font-family: 'Manrope', system-ui, -apple-system, sans-serif;
-  background: #f4f5f9;
-  color: #0f172a;
+  font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+  background: #e9e3d6;
+  color: #2a2520;
+}
+
+h1,
+h2,
+h3,
+.brand-name {
+  font-family: 'Space Grotesk', 'IBM Plex Sans', system-ui, sans-serif;
 }
 
 input,
@@ -35,7 +42,7 @@ code,
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(79, 70, 229, 0.25);
+  background: rgba(47, 100, 89, 0.3);
   border-radius: 999px;
 }
 

@@ -10,8 +10,8 @@
 }
 
 .panel-brand {
-  background: linear-gradient(155deg, #4338ca 0%, #4f46e5 55%, #6366f1 100%);
-  color: #eef2ff;
+  background: linear-gradient(155deg, #24211d 0%, #2f6459 65%, #3d7d70 100%);
+  color: #f3ede0;
   padding: 3rem 3rem 2rem;
   display: flex;
   flex-direction: column;
@@ -26,7 +26,7 @@
 
   p {
     max-width: 42ch;
-    color: #d9def7;
+    color: #cabfa4;
     font-size: 0.95rem;
     line-height: 1.5;
   }
@@ -44,7 +44,7 @@
   width: 36px;
   height: 36px;
   border-radius: 9px;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.14);
   font-weight: 700;
   font-size: 0.8rem;
 }
@@ -64,7 +64,7 @@
 
   li {
     font-size: 0.85rem;
-    color: #e5e9fb;
+    color: #ddd3bd;
     padding-left: 1.1rem;
     position: relative;
 
@@ -76,7 +76,7 @@
       width: 6px;
       height: 6px;
       border-radius: 999px;
-      background: #a5b4fc;
+      background: #c1712f;
     }
   }
 }
@@ -86,7 +86,7 @@
   align-items: center;
   justify-content: center;
   padding: 2rem;
-  background: #f4f5f9;
+  background: #e9e3d6;
 }
 
 .form-card {
@@ -98,14 +98,14 @@
 
   h2 {
     margin: 0;
-    color: #0f172a;
+    color: #2a2520;
     font-size: 1.15rem;
   }
 }
 
 .form-sub {
   margin: -0.6rem 0 0;
-  color: #66708c;
+  color: #5f5749;
   font-size: 0.82rem;
 }
 
@@ -114,32 +114,32 @@
   flex-direction: column;
   gap: 0.35rem;
   font-size: 0.82rem;
-  color: #3d4560;
+  color: #5f5749;
 
   input {
-    background: #ffffff;
-    border: 1px solid #d9dce6;
+    background: #f6f2e9;
+    border: 1px solid #d9d0bd;
     border-radius: 8px;
     padding: 0.65rem 0.75rem;
     font-size: 0.9rem;
-    color: #0f172a;
+    color: #2a2520;
 
     &:focus {
       outline: none;
-      border-color: #4f46e5;
-      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+      border-color: #2f6459;
+      box-shadow: 0 0 0 3px rgba(47, 100, 89, 0.14);
     }
   }
 }
 
 .field-error,
 .login-error {
-  color: #d03b3b;
+  color: #b3311f;
   font-size: 0.75rem;
 }
 
 .btn-primary {
-  background: #4f46e5;
+  background: #2f6459;
   color: #ffffff;
   border: none;
   border-radius: 8px;
@@ -149,14 +149,14 @@
   cursor: pointer;
 
   &:hover {
-    background: #4338ca;
+    background: #244f46;
   }
 }
 
 .hint {
   text-align: center;
   font-size: 0.75rem;
-  color: #8992a8;
+  color: #948c78;
   margin: 0;
 }
 
