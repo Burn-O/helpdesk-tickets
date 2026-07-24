@@ -117,5 +117,111 @@
       "fechaActualizacion": "2026-07-23T18:00:00.000Z",
       "notas": "Se pidió reemplazo del switch, mientras tanto se monitorea"
     }
+  ],
+  "equipos": [
+    {
+      "id": "1",
+      "tipo": "Notebook",
+      "marca": "Dell",
+      "modelo": "Latitude 5420",
+      "numeroSerie": "SN-DL5420-001",
+      "estado": "asignado",
+      "asignadoA": "Sofía Medina",
+      "ubicacion": "Piso 2, escritorio 14",
+      "fechaAlta": "2025-03-10T13:00:00.000Z",
+      "fechaActualizacion": "2026-07-24T21:08:58.454Z",
+      "notas": ""
+    },
+    {
+      "id": "2",
+      "tipo": "Notebook",
+      "marca": "Lenovo",
+      "modelo": "ThinkPad T14",
+      "numeroSerie": "SN-LT14-002",
+      "estado": "asignado",
+      "asignadoA": "Martín Aguilar",
+      "ubicacion": "Piso 2, escritorio 9",
+      "fechaAlta": "2025-05-22T13:00:00.000Z",
+      "fechaActualizacion": "2026-05-14T11:40:00.000Z",
+      "notas": ""
+    },
+    {
+      "id": "3",
+      "tipo": "Monitor",
+      "marca": "Samsung",
+      "modelo": "S24R350",
+      "numeroSerie": "SN-SM24-003",
+      "estado": "disponible",
+      "asignadoA": null,
+      "ubicacion": "Depósito de IT",
+      "fechaAlta": "2025-01-15T13:00:00.000Z",
+      "fechaActualizacion": "2025-01-15T13:00:00.000Z",
+      "notas": "Ingresó por reposición de stock"
+    },
+    {
+      "id": "4",
+      "tipo": "Teléfono",
+      "marca": "Motorola",
+      "modelo": "Moto G54",
+      "numeroSerie": "SN-MG54-004",
+      "estado": "en-reparacion",
+      "asignadoA": null,
+      "ubicacion": "Service técnico externo",
+      "fechaAlta": "2024-11-03T13:00:00.000Z",
+      "fechaActualizacion": "2026-07-18T09:20:00.000Z",
+      "notas": "Pantalla táctil no responde, enviado a service el 18/07"
+    },
+    {
+      "id": "5",
+      "tipo": "Impresora",
+      "marca": "HP",
+      "modelo": "LaserJet Pro M404",
+      "numeroSerie": "SN-HPM404-005",
+      "estado": "disponible",
+      "asignadoA": null,
+      "ubicacion": "Piso 1, sector recepción",
+      "fechaAlta": "2024-08-19T13:00:00.000Z",
+      "fechaActualizacion": "2024-08-19T13:00:00.000Z",
+      "notas": ""
+    },
+    {
+      "id": "6",
+      "tipo": "Tablet",
+      "marca": "Samsung",
+      "modelo": "Galaxy Tab A9",
+      "numeroSerie": "SN-GTA9-006",
+      "estado": "asignado",
+      "asignadoA": "Rocío Fernández",
+      "ubicacion": "Piso 3, sector soporte",
+      "fechaAlta": "2025-09-01T13:00:00.000Z",
+      "fechaActualizacion": "2025-09-01T13:00:00.000Z",
+      "notas": ""
+    },
+    {
+      "id": "7",
+      "tipo": "Notebook",
+      "marca": "HP",
+      "modelo": "ProBook 440",
+      "numeroSerie": "SN-PB440-007",
+      "estado": "de-baja",
+      "asignadoA": null,
+      "ubicacion": "Depósito de IT",
+      "fechaAlta": "2022-02-10T13:00:00.000Z",
+      "fechaActualizacion": "2026-01-05T15:30:00.000Z",
+      "notas": "Batería no retiene carga, dada de baja tras evaluación de costo"
+    },
+    {
+      "id": "8",
+      "tipo": "Monitor",
+      "marca": "LG",
+      "modelo": "24MK430H",
+      "numeroSerie": "SN-LG24-008",
+      "estado": "asignado",
+      "asignadoA": "Emiliano Castro",
+      "ubicacion": "Piso 2, escritorio 3",
+      "fechaAlta": "2025-04-08T13:00:00.000Z",
+      "fechaActualizacion": "2025-04-08T13:00:00.000Z",
+      "notas": ""
+    }
   ]
 }
