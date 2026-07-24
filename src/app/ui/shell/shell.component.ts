@@ -25,7 +25,8 @@ export class ShellComponent {
   readonly navItems: NavItem[] = [
     { ruta: '/dashboard', etiqueta: 'Dashboard', icono: 'grid', disponible: true },
     { ruta: '/tickets', etiqueta: 'Tickets', icono: 'ticket', disponible: true },
-    { ruta: '/activos', etiqueta: 'Activos', icono: 'monitor', disponible: false },
+    { ruta: '/inventario', etiqueta: 'Inventario', icono: 'box', disponible: true },
+    { ruta: '/operadores', etiqueta: 'Operadores', icono: 'users', disponible: false },
     { ruta: '/base-conocimiento', etiqueta: 'Base de conocimiento', icono: 'book', disponible: false }
   ];
 

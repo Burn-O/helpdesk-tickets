@@ -30,8 +30,18 @@ export const routes: Routes = [
           import('./pages/ticket-form/ticket-form.component').then((m) => m.TicketFormComponent)
       },
       {
-        path: 'activos',
-        data: { titulo: 'Activos' },
+        path: 'inventario',
+        loadComponent: () =>
+          import('./pages/inventario/inventario.component').then((m) => m.InventarioComponent)
+      },
+      {
+        path: 'inventario/:id',
+        loadComponent: () =>
+          import('./pages/equipo-form/equipo-form.component').then((m) => m.EquipoFormComponent)
+      },
+      {
+        path: 'operadores',
+        data: { titulo: 'Operadores' },
         loadComponent: () =>
           import('./ui/coming-soon/coming-soon.component').then((m) => m.ComingSoonComponent)
       },
