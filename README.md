@@ -10,6 +10,12 @@ Estados de equipo: Disponible → Asignado → En reparación → De baja. Un eq
 
 Navegación como navbar horizontal (no sidebar lateral), con Dashboard, Tickets, Inventario, y placeholders de Operadores y Base de conocimiento.
 
+## Capturas
+
+| Login | Dashboard | Inventario |
+|---|---|---|
+| ![Login](screenshots/helpdesk-login.png) | ![Dashboard](screenshots/helpdesk-dashboard.png) | ![Inventario](screenshots/helpdesk-inventario.png) |
+
 ## Correrlo
 
 ```
