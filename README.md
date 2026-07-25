@@ -2,7 +2,7 @@
 
 Mesa de ayuda interna: alta y seguimiento de tickets de soporte, con nivel de incidencia, categoría y operador asignado, en un tablero Kanban (Abierto → En progreso → Resuelto → Cerrado). Incluye además un inventario de equipos y dispositivos (notebooks, monitores, teléfonos, etc.) asignables a los usuarios que reportan tickets.
 
-Angular 19 standalone + signals, Reactive Forms, RxJS, guard funcional, Angular CDK para el drag & drop. Backend mock con json-server (cambiar `API_URL` en `tickets.service.ts` / `equipos.service.ts` para apuntar a uno real).
+Angular 19 standalone + signals, Reactive Forms, RxJS, guard funcional, Angular CDK para el drag & drop. No hay backend: los datos viven en `localStorage`, sembrados la primera vez desde `public/db.json` (ver `LocalCollection`, compartida por `tickets.service.ts` y `equipos.service.ts`). Así el deploy en Vercel funciona igual que en local, sin depender de ningún proceso aparte.
 
 Niveles de incidencia: Baja → Media → Alta → Crítica.
 
@@ -17,7 +17,7 @@ npm install
 npm run dev
 ```
 
-Levanta json-server (3000) y `ng serve` (4200) juntos.
+Levanta `ng serve` en el puerto 4200. No hace falta ningún otro proceso: no hay backend que levantar aparte.
 
 Login: cualquier usuario/contraseña no vacíos.
 
@@ -25,15 +25,15 @@ Login: cualquier usuario/contraseña no vacíos.
 
 Esta vez organizada como `data-access / pages / ui` en vez de `core / features / shared`:
 
-- `data-access/models`, `data-access/services`, `data-access/guards` — Ticket, Equipo, operadores, `TicketsService`, `EquiposService`, `AuthService`, `authGuard`.
+- `data-access/models`, `data-access/services`, `data-access/guards` — Ticket, Equipo, operadores, `TicketsService`, `EquiposService`, `LocalCollection` (persistencia en el navegador), `AuthService`, `authGuard`.
 - `pages/` — login, dashboard, tickets-board, ticket-form, inventario, equipo-form.
 - `ui/shell` — navbar horizontal y layout.
 - `ui/coming-soon` — placeholder de Operadores/Base de conocimiento.
-- `db.json` — datos para json-server (colecciones `tickets` y `equipos`).
+- `public/db.json` — datos de ejemplo con los que se siembra `localStorage` la primera vez (colecciones `tickets` y `equipos`).
 
 ## Pendiente
 
-- Backend real.
+- Backend real (hoy la persistencia es 100% del lado del navegador).
 - Historial de cambios por ticket y por equipo.
 - SLA por nivel de incidencia con alertas de vencimiento.
 - Vincular un equipo directamente a un ticket (hoy son secciones independientes).

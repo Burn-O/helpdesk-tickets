@@ -1,14 +1,13 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, computed, signal } from '@angular/core';
 import { Observable, catchError, of, tap } from 'rxjs';
 import { Equipo } from '../models/equipo.model';
+import { LocalCollection } from './local-collection';
 
-const API_URL = 'http://localhost:3000/equipos';
+// persistencia en el navegador, sembrada desde /db.json — ver LocalCollection
+const coleccion = new LocalCollection<Equipo>('helpdesk.equipos', '/db.json', 'equipos');
 
 @Injectable({ providedIn: 'root' })
 export class EquiposService {
-  private readonly http = inject(HttpClient);
-
   private readonly _equipos = signal<Equipo[]>([]);
   private readonly _cargando = signal(false);
   private readonly _error = signal<string | null>(null);
@@ -32,12 +31,12 @@ export class EquiposService {
     this._cargando.set(true);
     this._error.set(null);
 
-    this.http
-      .get<Equipo[]>(API_URL)
+    coleccion
+      .getAll()
       .pipe(
         tap((equipos) => this._equipos.set(equipos)),
         catchError((err) => {
-          this._error.set('No se pudo conectar con el mock API. ¿Corriste "npm run dev"?');
+          this._error.set('No se pudieron cargar los datos guardados en este navegador.');
           console.error(err);
           return of([] as Equipo[]);
         })
@@ -50,23 +49,23 @@ export class EquiposService {
   }
 
   obtenerPorIdRemoto(id: string): Observable<Equipo> {
-    return this.http.get<Equipo>(`${API_URL}/${id}`);
+    return coleccion.getById(id);
   }
 
   crear(datos: Omit<Equipo, 'id' | 'fechaAlta' | 'fechaActualizacion'>): Observable<Equipo> {
     const ahora = new Date().toISOString();
     const nuevo = { ...datos, fechaAlta: ahora, fechaActualizacion: ahora };
 
-    return this.http
-      .post<Equipo>(API_URL, nuevo)
+    return coleccion
+      .create(nuevo)
       .pipe(tap((creado) => this._equipos.update((lista) => [...lista, creado])));
   }
 
   actualizar(id: string, cambios: Partial<Omit<Equipo, 'id'>>): Observable<Equipo> {
     const payload = { ...cambios, fechaActualizacion: new Date().toISOString() };
 
-    return this.http
-      .patch<Equipo>(`${API_URL}/${id}`, payload)
+    return coleccion
+      .update(id, payload)
       .pipe(
         tap((actualizado) =>
           this._equipos.update((lista) => lista.map((e) => (e.id === id ? actualizado : e)))

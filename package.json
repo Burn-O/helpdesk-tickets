@@ -4,11 +4,10 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
+    "dev": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test",
-    "mock-api": "json-server --watch db.json --port 3000",
-    "dev": "concurrently -k -n API,APP -c yellow,cyan \"npm run mock-api\" \"npm start\""
+    "test": "ng test"
   },
   "private": true,
   "dependencies": {
@@ -29,9 +28,7 @@
     "@angular/cli": "^19.2.27",
     "@angular/compiler-cli": "^19.2.0",
     "@types/jasmine": "~5.1.0",
-    "concurrently": "^10.0.3",
     "jasmine-core": "~5.6.0",
-    "json-server": "^0.17.4",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",
     "karma-coverage": "~2.2.0",

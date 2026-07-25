@@ -1,5 +1,4 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable, computed, inject, signal } from '@angular/core';
+import { Injectable, computed, signal } from '@angular/core';
 import { Observable, catchError, of, tap } from 'rxjs';
 import {
   COLUMNAS_TABLERO,
@@ -8,8 +7,10 @@ import {
   NivelIncidencia,
   Ticket
 } from '../models/ticket.model';
+import { LocalCollection } from './local-collection';
 
-const API_URL = 'http://localhost:3000/tickets';
+// persistencia en el navegador, sembrada desde /db.json — ver LocalCollection
+const coleccion = new LocalCollection<Ticket>('helpdesk.tickets', '/db.json', 'tickets');
 
 export interface DistribucionNivel {
   nivel: NivelIncidencia;
@@ -19,8 +20,6 @@ export interface DistribucionNivel {
 
 @Injectable({ providedIn: 'root' })
 export class TicketsService {
-  private readonly http = inject(HttpClient);
-
   private readonly _tickets = signal<Ticket[]>([]);
   private readonly _cargando = signal(false);
   private readonly _error = signal<string | null>(null);
@@ -68,12 +67,12 @@ export class TicketsService {
     this._cargando.set(true);
     this._error.set(null);
 
-    this.http
-      .get<Ticket[]>(API_URL)
+    coleccion
+      .getAll()
       .pipe(
         tap((tickets) => this._tickets.set(tickets)),
         catchError((err) => {
-          this._error.set('No se pudo conectar con el mock API. ¿Corriste "npm run mock-api"?');
+          this._error.set('No se pudieron cargar los datos guardados en este navegador.');
           console.error(err);
           return of([] as Ticket[]);
         })
@@ -86,7 +85,7 @@ export class TicketsService {
   }
 
   obtenerPorIdRemoto(id: string): Observable<Ticket> {
-    return this.http.get<Ticket>(`${API_URL}/${id}`);
+    return coleccion.getById(id);
   }
 
   crear(
@@ -95,16 +94,16 @@ export class TicketsService {
     const ahora = new Date().toISOString();
     const nuevo = { ...datos, estado: 'abierto' as EstadoTicket, fechaCreacion: ahora, fechaActualizacion: ahora };
 
-    return this.http
-      .post<Ticket>(API_URL, nuevo)
+    return coleccion
+      .create(nuevo)
       .pipe(tap((creado) => this._tickets.update((lista) => [...lista, creado])));
   }
 
   actualizar(id: string, cambios: Partial<Omit<Ticket, 'id'>>): Observable<Ticket> {
     const payload = { ...cambios, fechaActualizacion: new Date().toISOString() };
 
-    return this.http
-      .patch<Ticket>(`${API_URL}/${id}`, payload)
+    return coleccion
+      .update(id, payload)
       .pipe(
         tap((actualizado) =>
           this._tickets.update((lista) => lista.map((t) => (t.id === id ? actualizado : t)))
